@@ -1,16 +1,20 @@
 import pandas as pd
 from pathlib import Path
 
-INPUT_PATH = Path(r"D:\support-ticket-project\customer_support_tickets.csv")
+INPUT_PATH = Path(r"D:\support-ticket-project\cleaned_customer_support_tickets.csv")
 OUTPUT_PATH = Path(r"D:\support-ticket-project\cleaned_customer_support_tickets.csv")
+COLUMNS_TO_DROP = ["Customer Satisfaction Rating"]
 
 
 def clean_data(input_path: Path = INPUT_PATH, output_path: Path = OUTPUT_PATH) -> None:
     df = pd.read_csv(input_path)
-    original_columns = list(df.columns)
     original_rows = len(df)
+    expected_columns = [col for col in df.columns if col not in COLUMNS_TO_DROP]
 
-    # Identify text and numeric columns without altering column structure
+    # Remove excluded columns while keeping all remaining columns intact
+    df = df.drop(columns=[col for col in COLUMNS_TO_DROP if col in df.columns])
+
+    # Identify text and numeric columns without altering remaining column structure
     text_cols = df.select_dtypes(include=["object", "string"]).columns.tolist()
     numeric_cols = df.select_dtypes(include=["number"]).columns.tolist()
 
@@ -48,8 +52,8 @@ def clean_data(input_path: Path = INPUT_PATH, output_path: Path = OUTPUT_PATH) -
             df[col] = df[col].fillna(median_value)
             numeric_nulls_filled += null_count
 
-    # Ensure original columns and order remain completely intact
-    assert list(df.columns) == original_columns, "Column structure changed unexpectedly."
+    # Ensure remaining columns and order match expectations
+    assert list(df.columns) == expected_columns, "Column structure changed unexpectedly."
 
     df.to_csv(output_path, index=False)
 
@@ -57,8 +61,8 @@ def clean_data(input_path: Path = INPUT_PATH, output_path: Path = OUTPUT_PATH) -
     print(f"Output file: {output_path}")
     print(f"Original rows: {original_rows}")
     print(f"Duplicates removed: {duplicates_removed}")
-    print(f"Final rows: {len(df)}")
-    print(f"Columns kept ({len(df.columns)}): {original_columns}")
+    print(f"New shape: {df.shape}")
+    print(f"Remaining columns ({len(df.columns)}): {list(df.columns)}")
     print(f"Text missing values filled with 'Not Provided': {text_nulls_filled}")
     print(f"Numeric missing values filled with median: {numeric_nulls_filled}")
     print(f"Remaining nulls: {int(df.isna().sum().sum())}")
