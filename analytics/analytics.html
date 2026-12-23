@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Support Analytics</title>
+
+    <link rel="stylesheet" href="analytics.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2><i class="fas fa-headset"></i> TicketInsight</h2>
+
+        <nav>
+            <a href="../dashboard/dashboard.html">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+
+            <a href="analytics.html" class="active">
+                <i class="fas fa-chart-pie"></i> Analytics
+            </a>
+        </nav>
+
+        <p class="sidebar-footer">Customer Support System</p>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="navbar">
+            <h3>Analytics Overview</h3>
+            <div class="admin">
+                <i class="fas fa-user-circle"></i> Admin
+            </div>
+        </header>
+
+        <section class="analytics">
+
+            <h1>Ticket Analytics</h1>
+            <p class="subtitle">
+                Understand customer support performance through data.
+            </p>
+
+            <div class="analytics-cards">
+                <div class="analytics-card">
+                    <h4>Average Customer Age</h4>
+                    <h2 id="averageAge">0</h2>
+                </div>
+
+                <div class="analytics-card">
+                    <h4>Average First Response</h4>
+                    <h2 id="averageResponse">0</h2>
+                </div>
+
+                <div class="analytics-card">
+                    <h4>Average Resolution</h4>
+                    <h2 id="averageResolution">0</h2>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="chart-box">
+                    <h3>Ticket Status Distribution</h3>
+                    <canvas id="analyticsStatusChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Priority Distribution</h3>
+                    <canvas id="analyticsPriorityChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Ticket Type Analysis</h3>
+                    <canvas id="analyticsTypeChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Support Channel Analysis</h3>
+                    <canvas id="analyticsChannelChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Customer Age Distribution</h3>
+                    <canvas id="ageChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Common Customer Issues</h3>
+                    <canvas id="issuesChart"></canvas>
+                </div>
+
+            </div>
+
+            <div class="insights-box">
+                <h3><i class="fas fa-lightbulb"></i> Key Insights</h3>
+                <ul id="insightsList"></ul>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="analytics.js"></script>
+
+</body>
+</html>

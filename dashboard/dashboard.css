@@ -1,0 +1,376 @@
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fb;
+    color: #24344d;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.sidebar {
+    width: 250px;
+    background: #142b4a;
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 45px;
+}
+
+.sidebar h2 i {
+    color: #60a5fa;
+    margin-right: 8px;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #aabbd0;
+    margin-bottom: 15px;
+    letter-spacing: 1.5px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #d5dfed;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: block;
+    transition: 0.3s;
+}
+
+.sidebar a i {
+    width: 28px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #294c76;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 5px;
+    font-size: 12px;
+    color: #aabbd0;
+    border-top: 1px solid #36506e;
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-width: 0;
+}
+
+/* ==============================
+   TOP NAVBAR
+============================== */
+
+.navbar {
+    background: white;
+    padding: 22px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.navbar h2 {
+    font-size: 20px;
+    color: #142b4a;
+}
+
+.navbar p {
+    font-size: 13px;
+    color: #8491a5;
+    margin-top: 5px;
+}
+
+.admin {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-weight: 600;
+}
+
+.admin i {
+    font-size: 19px;
+    color: #52657e;
+}
+
+/* ==============================
+   DASHBOARD SECTION
+============================== */
+
+.dashboard {
+    padding: 30px;
+}
+
+.dashboard h1 {
+    font-size: 25px;
+    color: #142b4a;
+}
+
+.subtitle {
+    color: #8491a5;
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 28px;
+}
+
+/* ==============================
+   STATISTICS CARDS
+============================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 22px 18px;
+    border-radius: 12px;
+    border: 1px solid #e9edf4;
+    box-shadow: 0 4px 15px rgba(20,43,74,0.04);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(20,43,74,0.09);
+}
+
+.card i {
+    color: #3478d4;
+    font-size: 23px;
+    margin-bottom: 16px;
+}
+
+.card p {
+    color: #8491a5;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    font-size: 27px;
+    color: #142b4a;
+}
+
+/* ==============================
+   CHARTS SECTION
+============================== */
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.chart-box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e9edf4;
+    box-shadow: 0 4px 15px rgba(20,43,74,0.04);
+    min-width: 0;
+    height: 330px;
+}
+
+.chart-box h3 {
+    font-size: 16px;
+    color: #142b4a;
+    margin-bottom: 20px;
+}
+
+.chart-box canvas {
+    max-height: 250px;
+}
+
+/* ==============================
+   RECENT TICKETS TABLE
+============================== */
+
+.recent-tickets {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    border: 1px solid #e9edf4;
+    box-shadow: 0 4px 15px rgba(20,43,74,0.04);
+}
+
+.recent-tickets h3 {
+    margin-bottom: 20px;
+    color: #142b4a;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    background: #f1f5fa;
+    color: #52657e;
+    padding: 14px;
+    font-size: 12px;
+}
+
+td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #f7faff;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1100px) {
+
+    .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+    }
+
+    .dashboard {
+        padding: 18px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .sidebar h2 {
+        font-size: 0;
+        margin-bottom: 35px;
+        text-align: center;
+    }
+
+    .sidebar h2 i {
+        font-size: 23px;
+        margin: 0;
+    }
+
+    .menu-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar a {
+        font-size: 0;
+        text-align: center;
+        padding: 14px 5px;
+    }
+
+    .sidebar a i {
+        font-size: 18px;
+        width: auto;
+    }
+
+    .main-content {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+    }
+
+    .navbar h2 {
+        font-size: 15px;
+    }
+
+    .navbar p {
+        font-size: 11px;
+    }
+
+    .admin span {
+        display: none;
+    }
+
+    .dashboard {
+        padding: 14px;
+    }
+
+    .dashboard h1 {
+        font-size: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .chart-box {
+        padding: 15px;
+    }
+
+}

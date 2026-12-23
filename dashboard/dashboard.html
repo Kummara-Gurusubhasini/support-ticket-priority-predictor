@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Support Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>
+            <i class="fas fa-headset"></i>
+            TicketInsight
+        </h2>
+
+        <nav>
+            <a href="dashboard.html" class="active">
+                <i class="fas fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="../analytics/analytics.html">
+                <i class="fas fa-chart-pie"></i>
+                Analytics
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Customer Support System
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Navbar -->
+        <header class="navbar">
+
+            <h3>Dashboard Overview</h3>
+
+            <div class="admin">
+                <i class="fas fa-user-circle"></i>
+                Admin
+            </div>
+
+        </header>
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+
+            <h1>Customer Support Dashboard</h1>
+
+            <p class="subtitle">
+                Monitor customer support tickets and performance.
+            </p>
+
+            <!-- Statistics Cards -->
+            <div class="stats">
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3>Total Tickets</h3>
+                    <h2 id="totalTickets">0</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <h3>Open Tickets</h3>
+                    <h2 id="openTickets">0</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Closed Tickets</h3>
+                    <h2 id="closedTickets">0</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Pending Tickets</h3>
+                    <h2 id="pendingTickets">0</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>High Priority Tickets</h3>
+                    <h2 id="highPriorityTickets">0</h2>
+                </div>
+
+            </div>
+
+            <!-- Charts -->
+            <div class="charts">
+
+                <div class="chart-box">
+                    <h3>Ticket Status Distribution</h3>
+                    <canvas id="statusChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Ticket Priority Distribution</h3>
+                    <canvas id="priorityChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Ticket Type Analysis</h3>
+                    <canvas id="typeChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Support Channel Analysis</h3>
+                    <canvas id="channelChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- Recent Tickets -->
+            <div class="recent-tickets">
+
+                <h2>Recent Tickets</h2>
+
+                <!-- Search Feature -->
+                <div class="table-controls">
+
+                    <input
+                        type="text"
+                        id="ticketSearch"
+                        placeholder="Search by Ticket ID, Customer or Subject..."
+                    >
+
+                </div>
+
+                <!-- Tickets Table -->
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Customer Name</th>
+                                <th>Subject</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentTickets">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="noResults" style="display:none; padding:15px;">
+                    No matching tickets found.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
