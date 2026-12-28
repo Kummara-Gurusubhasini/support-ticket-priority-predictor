@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Management</title>
+    <link rel="stylesheet" href="tickets.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="page-header">
+            <h1>Ticket Management</h1>
+            <p>View, search and manage customer support tickets.</p>
+        </header>
+
+        <section class="ticket-summary">
+            <div class="summary-card">
+                <h3>Total Tickets</h3>
+                <p id="totalTickets">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Open Tickets</h3>
+                <p id="openTickets">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Closed Tickets</h3>
+                <p id="closedTickets">0</p>
+            </div>
+        </section>
+
+        <section class="ticket-section">
+            <h2>All Support Tickets</h2>
+
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="Search tickets...">
+
+                <select id="priorityFilter">
+                    <option value="">All Priorities</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="">All Statuses</option>
+                </select>
+
+                <select id="typeFilter">
+                    <option value="">All Ticket Types</option>
+                </select>
+
+               
+                <select id="channelFilter">
+                    <option value="">All Channels</option>
+                </select>
+                
+                <button id="clearFilters" class="clear-btn">
+                    Clear Filters
+                </button>
+                
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Customer Name</th>
+                            <th>Product</th>
+                            <th>Ticket Type</th>
+                            <th>Subject</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Channel</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ticketTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="pagination" class="pagination"></div>
+        </section>
+
+    </div>
+
+    <script src="tickets.js"></script>
+</body>
+
+</html>
