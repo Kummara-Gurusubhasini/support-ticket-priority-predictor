@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priority Prediction | SupportIQ</title>
+    <link rel="stylesheet" href="prediction.css">
+</head>
+<body>
+
+    <h1>Customer Support Ticket Priority Prediction</h1>
+
+    <p>Enter your ticket details to predict its priority.</p>
+
+    <form id="predictionForm">
+
+        <label>Ticket Subject</label>
+        <input type="text" id="ticketSubject"
+        placeholder="Enter ticket subject" required>
+
+        <label>Ticket Description</label>
+        <textarea id="ticketDescription"
+        placeholder="Enter ticket description" required></textarea>
+
+        <label>Ticket Type</label>
+        <select id="ticketType" required>
+            <option value="">Select Ticket Type</option>
+            <option value="Technical Issue">Technical Issue</option>
+            <option value="Software Issue">Software Issue</option>
+            <option value="Hardware Issue">Hardware Issue</option>
+            <option value="Network Issue">Network Issue</option>
+            <option value="Account Access Issue">Account Access Issue</option>
+            <option value="System Error">System Error</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Ticket Channel</label>
+        <select id="ticketChannel" required>
+            <option value="">Select Ticket Channel</option>
+            <option value="Email">Email</option>
+            <option value="Phone">Phone</option>
+            <option value="Chat">Chat</option>
+            <option value="Social Media">Social Media</option>
+            <option value="Web Portal">Web Portal</option>
+        </select>
+
+        <button type="submit">Predict Priority</button>
+        <button type="reset">Clear Form</button>
+
+    </form>
+
+    <div id="result"></div>
+
+    <script src="prediction.js"></script>
+
+</body>
+</html>
